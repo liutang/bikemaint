@@ -346,7 +346,7 @@ def test_the_ride_form_offers_a_moving_time_and_the_log_shows_it(signed_in_clien
 
     assert response.status_code == 303
     html = signed_in_client.get(f"/bikes/{bike.id}/rides").text
-    assert "Moving time" in html and "1:30" in _rows(html)[0]
+    assert ">Time</th>" in html and "1:30" in _rows(html)[0]
     edit = signed_in_client.get(re.search(r'href="(/rides/\d+/edit)"', html).group(1)).text
     assert 'value="1:30"' in edit
 
@@ -448,7 +448,7 @@ def test_the_rides_list_shows_title_and_activity_type(signed_in_client):
         conn.execute("UPDATE ride_activity SET note = 'Chain skipped', user_modified = 1 WHERE strava_activity_id = 1")
     ride_service.create_ride(bike.id, day=__import__("datetime").date(2026, 9, 2), time=None, miles=3, title="Trainer")
     html = signed_in_client.get(f"/bikes/{bike.id}/rides").text
-    assert _headers(html) == ["Date & time", "Title", "Miles", "Moving time", "Activity type", "Total", "Actions"]
+    assert _headers(html) == ["Date & time", "Title", "Miles", "Time", "Activity type", "Total", "Actions"]
     rows = _rows(html)
     trainer = next(r for r in rows if "Trainer" in r)
     assert re.search(r'data-label="Activity type">\s*Manual\s*<', trainer)
@@ -463,7 +463,7 @@ def test_a_parts_list_has_the_same_columns_without_actions(signed_in_client):
     bike = _bike()
     part = component_service.create_component(name="Chain", component_type="chain", parent_bike_id=bike.id)
     html = signed_in_client.get(f"/components/{part.id}/rides").text
-    assert _headers(html) == ["Date & time", "Title", "Miles", "Moving time", "Activity type", "Total"]
+    assert _headers(html) == ["Date & time", "Title", "Miles", "Time", "Activity type", "Total"]
 
 
 def test_the_add_form_has_a_title_prefilled_manual_ride_and_no_note(signed_in_client):

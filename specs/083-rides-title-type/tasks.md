@@ -58,3 +58,5 @@ description: "Task list for 083 ride titles and activity types"
 ## Dependencies
 
 Phase 2 comes first, then US2 (the forms and storage), then US1 (the list reads them). T002 gates the templates.
+
+- [x] T087 (FR-087-3, FR-087-4): tests in `tests/test_ui_layout.py` and `tests/routers/test_rides.py`; table CSS and the "Time" header.

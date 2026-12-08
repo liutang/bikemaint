@@ -19,7 +19,7 @@ The rider's answers, 2026-11-18:
 **Why this priority**: It is the request. Rides are easier to recognise by name than by a note column that is mostly empty.
 
 **Independent Test**: A bike with a synced "Morning Ride" (Strava type Ride), a synced "Gravel loop" (GravelRide) and a manual ride whose note was "Trainer". Its Rides list shows:
-- the columns Date & time, Title, Miles, Moving time, Activity type, Total, Actions;
+- the columns Date & time, Title, Miles, Time, Activity type, Total, Actions;
 - the titles "Morning Ride", "Gravel loop" and "Trainer";
 - the types "Ride", "Gravel ride" and "Manual".
 
@@ -94,3 +94,17 @@ The rider's answers, 2026-11-18:
 - **Readable labels** reuse `app/models/sync_rules.py` `SPORTS`.
 - **The rider re-imports each paired bike** to fill older rides. There's no automatic re-fetch.
 - **Amends:** 006 (ride log and form), 039 (Rides columns), 053 (period Rides) and 060 (where the title and type are stored, read-only).
+
+## Amendment (2026-12-07): compact table rows
+
+With long titles the Actions column was squeezed, so Edit and Delete stacked and every row was two
+buttons tall.
+
+- **FR-087-3**: In every table on a wide screen, row actions MUST stay on one line, and cells MUST
+  align to the top, with the buttons centred on the first line of text. A row grows only when a cell's
+  text wraps. The phone layout is unchanged.
+- **FR-087-4**: The Rides list column for moving time MUST be headed "Time" (FR-001). The ride form
+  keeps "Moving time".
+
+**Acceptance**: given a ride with a short title, when the list is shown on a wide screen, then Edit
+and Delete sit side by side and the row is one button tall.

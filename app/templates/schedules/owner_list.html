@@ -1,6 +1,6 @@
 {% extends "layout.html" %}
 {% import "partials/icons.html" as ui_icons %}
-{% from "partials/badges.html" import status_badge, low_confidence_badge %}
+{% from "partials/badges.html" import schedule_badges %}
 
 {% block title %}Schedules — {{ owner.name }}{% endblock %}
 
@@ -36,7 +36,7 @@
         <td data-label="Interval">{{ row.interval }}</td>
         <td data-label="Repeats">{{ "Recurring" if item.schedule.is_recurring else "One-time" }}</td>
         <td data-label="Notifications">{{ "On" if item.schedule.notify else "Off" }}</td>
-        <td data-label="Status">{{ status_badge(item.status) }}{% if item.projection.is_low_confidence %} {{ low_confidence_badge() }}{% endif %}</td>
+        <td data-label="Status">{{ schedule_badges(item) }}</td>
         <td data-label="Next due">
           {%- if item.projection.over and item.projection.remaining_unit -%}
             {{ item.projection.over|num1 if item.projection.remaining_unit == "hours" else item.projection.over|num0 }} {{ "mi" if item.projection.remaining_unit == "miles" else item.projection.remaining_unit }} over

@@ -86,3 +86,16 @@ A usage schedule (miles, rides, hours) estimates its due date from its bike's pa
 - **"Today" is the saved zone's today** (075).
 - **Due-soon notifications** follow the new dates. The flat usage lead (086) is a separate change.
 - **Amends:** 001 research §4 (the projection algorithm and low-confidence fallback), 040 (usage projections) and 054.
+
+## Amendment (2026-12-07): stored parts say "In storage"
+
+A usage schedule on a part that is on no bike has no pace, so "No estimate yet" with "Low confidence"
+misled. The rider approved a mock-up of one badge.
+
+- **FR-087-5**: On the attention board's list and a part's Schedules page, a usage schedule whose part
+  is on no bike MUST show one "In storage" badge instead of "No estimate yet", and MUST NOT show "Low
+  confidence". Overdue (and any other dated status) still shows. What is left is unchanged, and period
+  schedules are unaffected.
+
+**Acceptance**: given a stored chain with a 200 mile schedule, then its row shows "In storage" and
+"200 mi left", and neither of the two old badges.

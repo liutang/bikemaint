@@ -14,3 +14,12 @@
 {% macro low_confidence_badge() -%}
 <span class="badge badge-low" title="Not enough ride history for a reliable estimate">{{ ui_icons.question() }}Low confidence</span>
 {%- endmacro %}
+{# A usage schedule on no bike has no pace to estimate from, so say where the part is (specs/085 FR-087-5). #}
+{% macro schedule_badges(item) -%}
+{%- set stored = item.projection.remaining_unit and not item.projection.on_bike -%}
+{%- if stored and item.status == "no_estimate" -%}
+<span class="badge badge-low">{{ ui_icons.garage() }}In storage</span>
+{%- else -%}
+{{ status_badge(item.status) }}{% if item.projection.is_low_confidence and not stored %} {{ low_confidence_badge() }}{% endif %}
+{%- endif -%}
+{%- endmacro %}

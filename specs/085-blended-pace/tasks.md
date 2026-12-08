@@ -38,3 +38,5 @@ description: "Task list for 085 blended riding pace"
 - [x] T009 [P] Amend 001 research §4, 040 and 054 (Amendments), and update the CLAUDE.md "Schedules" paragraph. *054 was a change to 040, not its own folder, so 040's Amendments line covers it.*
 - [x] T010 Run the full suite, run `quickstart.md` on a copy of live-shaped data (the Revolt chain should be due about 2027-01-05), and record the result. *Result (2026-11-18): suite 1,727 passed. The Revolt case is the spec's SC-001 test, built from the rider's live figures (28.7 mi in 90 days, 1,353.5 mi over 2,040 days, 23.3 mi left), giving 48 days and no low confidence. To confirm on the live instance after deploy.*
 - [x] T011 Run `/speckit-analyze` and resolve any CRITICAL or HIGH finding. *Result: none.*
+
+- [x] T087 (FR-087-5): tests in `tests/test_ui_storage_badge.py`; `schedule_badges` in `partials/badges.html`.

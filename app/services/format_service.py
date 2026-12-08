@@ -19,3 +19,8 @@ def num0(value: float | None) -> str:
 def count(value: float) -> str:
     """A count without a trailing `.0` but with separators: `1,000`, `2.5`, `1,234.5`."""
     return f"{value:,.0f}" if float(value).is_integer() else f"{value:,.1f}".rstrip("0").rstrip(".")
+
+
+def keep_if_shown(submitted: float, stored: float, places: int) -> float:
+    """The stored figure when an edit form's rounded pre-fill comes back unchanged (specs/038, 087)."""
+    return stored if submitted == round(stored, places) else submitted

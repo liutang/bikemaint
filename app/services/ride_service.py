@@ -19,7 +19,7 @@ from app.db import components as components_db
 from app.db import mileage as mileage_db
 from app.db.connection import get_connection
 from app.models.rows import RideActivity
-from app.services import clock_service
+from app.services import clock_service, format_service
 
 logger = logging.getLogger(__name__)
 
@@ -235,7 +235,8 @@ def update_ride(
         _unlocked(conn, bike_id)
         manual = existing.source == "manual"
         ride = mileage_db.update_ride(
-            conn, ride_id, bike_id=bike_id, distance_miles=miles,
+            conn, ride_id, bike_id=bike_id,
+            distance_miles=format_service.keep_if_shown(miles, existing.distance_miles, 2),
             occurred_at=_occurred_at(day, time, existing.occurred_at),
             # A manual ride has a title and no note; a Strava ride keeps Strava's title and type (specs/083).
             note=None if manual else note,

@@ -32,7 +32,7 @@
         <th scope="col">Date &amp; time</th>
         <th scope="col">Title</th>
         <th scope="col">Miles</th>
-        <th scope="col">Moving time</th>
+        <th scope="col">Time</th>
         <th scope="col">Activity type</th>
         <th scope="col">Total</th>
         {% if log.owner_kind == "bike" %}<th scope="col">Actions</th>{% endif %}
@@ -45,7 +45,7 @@
         <td data-label="Date &amp; time">Starting mileage</td>
         <td data-label="Title"></td>
         <td data-label="Miles">{{ row.miles|num1 }}</td>
-        <td data-label="Moving time"></td>
+        <td data-label="Time"></td>
         <td data-label="Activity type"></td>
         <td data-label="Total">{{ row.running_total|num1 }}</td>
         {% if log.owner_kind == "bike" %}<td data-label="Actions"></td>{% endif %}
@@ -59,7 +59,7 @@
           {%- if row.bike_name %}<small class="ride-note">on {{ row.bike_name }}</small>{% endif -%}
         </td>
         <td data-label="Miles">{{ row.miles|num1 }}</td>
-        <td data-label="Moving time">{{ row.moving_seconds|duration }}</td>
+        <td data-label="Time">{{ row.moving_seconds|duration }}</td>
         <td data-label="Activity type">
           {%- if row.kind == "adjustment" %}Adjustment{% elif row.source == "manual" %}Manual{% else %}{{ row.sport_type|sport_label }}{% endif -%}
         </td>

@@ -837,7 +837,7 @@ th,
 td {
   padding: var(--space-3) var(--space-4);
   text-align: left;
-  vertical-align: middle;
+  vertical-align: top;
   border-bottom: 1px solid var(--border);
 }
 
@@ -859,6 +859,19 @@ td[data-label="Date"],
 td[data-label="Date & time"],
 td[data-label="Mileage at service"] {
   white-space: nowrap;
+}
+
+/* specs/083 FR-087-3: row actions on one line, buttons centred on the first line of text. */
+@media (min-width: 40.0625rem) {
+  .table-responsive td[data-label="Actions"] {
+    width: 1%;
+    white-space: nowrap;
+    padding-block: calc((2 * var(--space-3) + 1lh - var(--tap-min)) / 2);
+  }
+
+  .table-responsive td[data-label="Actions"] .actions {
+    flex-wrap: nowrap;
+  }
 }
 
 @media (max-width: 40rem) {

@@ -18,7 +18,7 @@ from app.db import mileage as mileage_db
 from app.db import schedules as schedules_db
 from app.db.connection import get_connection
 from app.models.rows import MaintenanceLogEntry
-from app.services import clock_service
+from app.services import clock_service, format_service
 
 
 def _require_owner_unlocked(bike_id, component_id, conn=None) -> None:
@@ -212,7 +212,7 @@ def update_entry(
             entry_id,
             description=description,
             performed_at=performed_at,
-            mileage_at_service=mileage_at_service,
+            mileage_at_service=format_service.keep_if_shown(mileage_at_service, existing.mileage_at_service, 1),
             performed_time=performed_time,
             performed_instant=instant_for(performed_at, performed_time, existing.performed_instant),
         )

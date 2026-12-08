@@ -59,3 +59,18 @@ When the rider logs maintenance and leaves "Mileage at service" blank, the syste
 
 - Ride times are compared as stored, as installation periods already are. Since 075 both sides are UTC instants (the entry's `performed_instant`), which fixed rides within a few hours of a service time landing on the wrong side.
 - Applies to logging only, not editing.
+
+## Amendment (2026-12-07, branch 087): edit forms must save as they open
+
+Stored mileage can have many decimals (calculated maintenance mileage, imported rides). The edit
+forms pre-filled it unrounded, so the browser refused to save without the rider retyping it.
+
+- **FR-087-1**: Edit maintenance MUST pre-fill Mileage at service to one decimal, and Edit ride MUST
+  pre-fill Miles to two decimals, so both are valid for their fields.
+- **FR-087-2**: Saving with that pre-filled figure unchanged MUST keep the exact stored mileage; a
+  different figure replaces it.
+
+**Acceptance**: given an entry stored at 770.8225836 mi, when the rider opens Edit and saves another
+change, then the form shows 770.8, it saves, and the entry still holds 770.8225836. The same holds
+for a ride's miles at two decimals.
+

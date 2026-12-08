@@ -46,3 +46,11 @@ def test_the_sync_dot_no_longer_takes_its_own_row_on_phones():
     """specs/084 US2 scenario 3."""
     phone = re.search(r"@media \(max-width: 40rem\) \{(.*?)\n\}", CSS, re.S).group(1)
     assert ".sync-status" not in phone
+
+
+def test_row_actions_stay_on_one_line_and_cells_align_to_the_top():
+    """specs/083 FR-087-3."""
+    assert "vertical-align: top" in _rule("td")
+    cell = _rule('.table-responsive td[data-label="Actions"]')
+    assert "white-space: nowrap" in cell and "var(--tap-min)" in cell
+    assert "flex-wrap: nowrap" in _rule('.table-responsive td[data-label="Actions"] .actions {')
